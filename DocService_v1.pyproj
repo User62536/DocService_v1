@@ -4,7 +4,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>d9ba9b59-6d7c-44eb-9489-4b1326afa5f1</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>DocService_v1.py</StartupFile>
+    <StartupFile>manage.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
@@ -22,7 +22,20 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="config\asgi.py" />
+    <Compile Include="config\settings.py" />
+    <Compile Include="config\urls.py" />
+    <Compile Include="config\wsgi.py" />
+    <Compile Include="config\__init__.py" />
     <Compile Include="DocService_v1.py" />
+    <Compile Include="documents\admin.py" />
+    <Compile Include="documents\apps.py" />
+    <Compile Include="documents\migrations\__init__.py" />
+    <Compile Include="documents\models.py" />
+    <Compile Include="documents\tests.py" />
+    <Compile Include="documents\views.py" />
+    <Compile Include="documents\__init__.py" />
+    <Compile Include="manage.py" />
   </ItemGroup>
   <ItemGroup>
     <Interpreter Include="env\">
@@ -34,6 +47,20 @@
       <PathEnvironmentVariable>PYTHONPATH</PathEnvironmentVariable>
       <Architecture>X64</Architecture>
     </Interpreter>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="config\__pycache__\settings.cpython-313.pyc" />
+    <Content Include="config\__pycache__\urls.cpython-313.pyc" />
+    <Content Include="config\__pycache__\wsgi.cpython-313.pyc" />
+    <Content Include="config\__pycache__\__init__.cpython-313.pyc" />
+    <Content Include="requirements.txt" />
+    <Content Include="__knizhechka.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="config\" />
+    <Folder Include="config\__pycache__\" />
+    <Folder Include="documents\" />
+    <Folder Include="documents\migrations\" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
   <!-- Uncomment the CoreCompile target to enable the Build command in
