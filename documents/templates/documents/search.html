@@ -1,0 +1,23 @@
+{% extends 'documents/layout.html' %}
+
+{% block title %}Поиск{% endblock %}
+
+{% block body %}
+<div>
+    <a href="{% url 'home' %}">Главная</a>
+    <u>Поиск</u>
+    <a href="/users/CURRENT_USER_ID">Аккаунт</a>
+</div>
+<h1>Поиск</h1>
+<input type="search" />
+<div>
+    <input type="button" value="<" />
+    PAGE_NUMBER
+    <input type="button" value=">" />
+</div>
+<div>
+    <ul>
+        <li><a href="/documents/DOCUMENT_ID" target="_blank" rel="noopener noreferrer">Название документа</a></li>
+    </ul>
+</div>
+{% endblock %}

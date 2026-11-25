@@ -4,7 +4,7 @@ from django.http import HttpResponse
 # Create your views here.
 
 def index (request):
-	return HttpResponse("Hello, world. You're at the documents index.")
+	return render(request, 'main.html')
 
-def home (request):
-	return HttpResponse("Welcome to the home page.")
+def search (request):
+	return render(request, 'documents/search.html')

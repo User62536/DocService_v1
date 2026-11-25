@@ -1,0 +1,16 @@
+{% extends 'documents/layout.html' %}
+
+{% block title %}Поиск{% endblock %}
+
+{% block body %}
+<div>
+    <u>Главная</u>
+    <a href="{% url 'documents_search' %}">Поиск</a>
+    <a href="/users/CURRENT_USER_ID">Аккаунт</a>
+</div>
+
+<h1>Главная</h1>
+<p>Текст</p>
+
+<input type="button" value="Войти"/>
+{% endblock %}
