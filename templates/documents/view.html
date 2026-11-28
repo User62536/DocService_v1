@@ -1,0 +1,11 @@
+{% extends 'layout.html' %}
+
+{% block title %}Просмотр документа{% endblock %}
+
+{% block body %}
+<a href="{% url 'home' %}">Главная</a>
+<br>
+Документ c ID: {{ document_id }}
+<br>
+
+{% endblock %}

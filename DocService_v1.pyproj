@@ -27,12 +27,12 @@
     <Compile Include="config\urls.py" />
     <Compile Include="config\wsgi.py" />
     <Compile Include="config\__init__.py" />
-    <Compile Include="DocService_v1.py" />
     <Compile Include="documents\admin.py" />
     <Compile Include="documents\apps.py" />
     <Compile Include="documents\migrations\__init__.py" />
     <Compile Include="documents\models.py" />
     <Compile Include="documents\tests.py" />
+    <Compile Include="documents\urls.py" />
     <Compile Include="documents\views.py" />
     <Compile Include="documents\__init__.py" />
     <Compile Include="manage.py" />
@@ -41,6 +41,7 @@
     <Compile Include="users\migrations\__init__.py" />
     <Compile Include="users\models.py" />
     <Compile Include="users\tests.py" />
+    <Compile Include="users\urls.py" />
     <Compile Include="users\views.py" />
     <Compile Include="users\__init__.py" />
   </ItemGroup>
@@ -61,10 +62,15 @@
     <Content Include="config\__pycache__\wsgi.cpython-313.pyc" />
     <Content Include="config\__pycache__\__init__.cpython-313.pyc" />
     <Content Include="db.sqlite3" />
-    <Content Include="documents\templates\documents\layout.html" />
-    <Content Include="documents\templates\documents\search.html" />
-    <Content Include="documents\templates\main.html" />
+    <Content Include="templates\documents\upload.html" />
+    <Content Include="templates\documents\view.html" />
+    <Content Include="templates\layout.html" />
+    <Content Include="templates\documents\search.html" />
+    <Content Include="templates\main.html" />
     <Content Include="requirements.txt" />
+    <Content Include="templates\users\profile.html" />
+    <Content Include="templates\users\organization.html" />
+    <Content Include="templates\users\auth.html" />
     <Content Include="__knizhechka.txt" />
   </ItemGroup>
   <ItemGroup>
@@ -72,8 +78,9 @@
     <Folder Include="config\__pycache__\" />
     <Folder Include="documents\" />
     <Folder Include="documents\migrations\" />
-    <Folder Include="documents\templates\" />
-    <Folder Include="documents\templates\documents\" />
+    <Folder Include="templates\" />
+    <Folder Include="templates\documents\" />
+    <Folder Include="templates\users\" />
     <Folder Include="users\" />
     <Folder Include="users\migrations\" />
   </ItemGroup>
