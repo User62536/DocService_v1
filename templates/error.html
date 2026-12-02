@@ -1,12 +1,17 @@
 {% extends 'layout.html' %}
 
-{% block title %}Главная{% endblock %}
+{% block title %}Ошибка{% endblock %}
 
 {% block body %}
 
 <h1>{{ header }}</h1>
-<p>
-    {{ message }}
-</p>
+
+{% if message %}
+<p>{{ message }}</p>
+{% endif %}
+
+{% if path and path_text %}
+<a href="{{ path }}">{{ path_text }}</a>
+{% endif %}
 
 {% endblock %}

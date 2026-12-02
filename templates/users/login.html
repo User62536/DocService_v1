@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+
+{% block title %}Авторизация{% endblock %}
+
+{% block body %}
+Авторизация
+
+{% if form.errors %}
+<p>Неверный логин или пароль</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Войти
+    </button>
+
+</form>
+
+{% endblock %}

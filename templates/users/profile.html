@@ -4,6 +4,8 @@
 
 {% block body %}
 <a href="{% url 'home' %}">Главная</a><br>
-Профиль
+<h1>{{ profile.name_last}} {{ profile.name_first}} {{ profile.name_middle}}</h1>
+<h3>Организация: <a href="{% url 'users_organization' org_id=profile.organization.id %}">{{ profile.organization.name }}</a></h3>
+<p>Статус: {{ profile.get_role_display }}</p>
 
 {% endblock %}

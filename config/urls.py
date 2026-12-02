@@ -22,7 +22,7 @@ from django.shortcuts import render
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    path('', lambda request: render(request, 'main.html'), name='home'),
+    path('', lambda request: render(request, 'home.html', context={'request': request}), name='home'),
     
     re_path(r'^documents/', include('documents.urls')),
     re_path(r'^users/', include('users.urls'))

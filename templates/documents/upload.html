@@ -6,6 +6,10 @@
 <a href="{% url 'home' %}">Главная</a><br>
 Публикация
 
-
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Опубликовать</button>
+</form>
 
 {% endblock %}

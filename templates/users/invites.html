@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block body %}
+<a href="{% url 'users_organization' org_id=organization.id %}">{{ organization.name }}</a>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="create">
+    <button type="submit">
+        Создать приглашение
+    </button>
+</form>
+
+{% if invites %}
+<h3>Активные приглашения</h3>
+<ul>
+    {% for invite in invites %}
+    <code>{{ invite.token }}</code>
+    <a href="{% url 'users_registration' token=invite.token %}" target="_blank">Открыть страницу регистрации</a>
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="invite_id" value="{{ invite.id }}">
+        <button type="submit">
+            Удалить
+        </button>
+    </form>
+    <br>
+
+    {% endfor %}
+</ul>
+{% endif %}
+
+
+{% endblock %}

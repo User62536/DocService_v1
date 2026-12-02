@@ -1,18 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
+from specials.constants import ROLES, ORG_NAME_MAX_LENGTH, USER_NAME_MAX_LENGTH
 import uuid
-#---------------------------------------------------------------------------------
-
-ROLES = [
-	('employee', 'Сотрудник'),
-	('redactor', 'Редоктор'),
-	('moderator', 'Модератор'),
-	('manager', 'Управляющий'),
-]
-
-ORG_NAME_MAX_LENGTH = 256
-USER_NAME_MAX_LENGTH = 64
-
 #---------------------------------------------------------------------------------
 
 class Organization(models.Model):
@@ -74,6 +63,7 @@ class InviteToken (models.Model):
 		User,
 		on_delete=models.CASCADE,
 		blank=True,
+		null=True,
 		related_name='user',
 		verbose_name="Использован"
 	)

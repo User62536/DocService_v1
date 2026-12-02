@@ -1,6 +1,7 @@
 Тема: Создание веб платформы для хранения и актуализации проектной документации по теплотехническому контролю АЭС
 
 python manage.py runserver
+
 http://127.0.0.1:8000/
 
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
@@ -10,6 +11,8 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 python manage.py makemigrations
 python manage.py migrate
 
+
+#---------------------------------------------------------------------------------
 
 Изучение Django ItProger
 https://www.youtube.com/watch?v=QaxLpuDWvZI&list=PLDyJYA6aTY1nZ9fSGcsK4wqeu-xaJksQQ&index=2

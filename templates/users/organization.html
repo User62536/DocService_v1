@@ -3,7 +3,68 @@
 {% block title %}Организация{% endblock %}
 
 {% block body %}
-<a href="{% url 'home' %}">Главная</a><br>
-Организация
+<a href="{% url 'home' %}">Главная</a>
+<br>
+<h1>{{ organization.name }}</h1>
+<p>
+    <h3>Всего сотрудников: {{ total_members }}</h3>
+</p>
+
+{% if request.user.is_authenticated and request.user.profile.organization == organization and request.user.profile.role == 'manager' %}
+
+<a href="{% url 'users_organization_invites' org_id=organization.id %}">Создать ссылку-приглашение</a>
+
+{% endif %}
+
+<p>
+    <h3>Упрявляющие:</h3>
+    <ul>
+        {% for profile in managers %}
+        <li>
+            <a href="{% url 'users_profile' user_id=profile.user.id %}">
+                {{ profile.name_last }} {{ profile.name_first }} {{ profile.name_middle }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</p>
+<p>
+    <h3>Модераторы:</h3>
+    <ul>
+        {% for profile in moderators %}
+        <li>
+            <a href="{% url 'users_profile' user_id=profile.user.id %}">
+                {{ profile.name_last }} {{ profile.name_first }} {{ profile.name_middle }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</p>
+<p>
+    <h3>Редакторы:</h3>
+    <ul>
+        {% for profile in redactors %}
+        <li>
+            <a href="{% url 'users_profile' user_id=profile.user.id %}">
+                {{ profile.name_last }} {{ profile.name_first }} {{ profile.name_middle }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</p>
+<p>
+    <h3>Сотрудники:</h3>
+    <ul>
+        {% for profile in employees %}
+        <li>
+            <a href="{% url 'users_profile' user_id=profile.user.id %}">
+                {{ profile.name_last }} {{ profile.name_first }} {{ profile.name_middle }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</p>
+
+
 
 {% endblock %}
