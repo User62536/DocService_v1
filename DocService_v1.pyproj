@@ -68,6 +68,9 @@
     <Content Include="config\__pycache__\wsgi.cpython-313.pyc" />
     <Content Include="config\__pycache__\__init__.cpython-313.pyc" />
     <Content Include="db.sqlite3" />
+    <Content Include="media\documents_storage\file0.txt" />
+    <Content Include="media\documents_storage\file0_gdQ1XYE.txt" />
+    <Content Include="templates\documents\edit.html" />
     <Content Include="templates\documents\upload.html" />
     <Content Include="templates\documents\view.html" />
     <Content Include="templates\layout.html" />
@@ -87,6 +90,8 @@
     <Folder Include="config\__pycache__\" />
     <Folder Include="documents\" />
     <Folder Include="documents\migrations\" />
+    <Folder Include="media\" />
+    <Folder Include="media\documents_storage\" />
     <Folder Include="static\" />
     <Folder Include="specials\" />
     <Folder Include="templates\" />

@@ -5,7 +5,25 @@
 {% block body %}
 <a href="{% url 'home' %}">Главная</a>
 <br>
-Документ c ID: {{ document_id }}
-<br>
+<h2>{{ document.name }}</h2>
+<h5>{{ document.organization }}</h5>
+<strong>Описание:</strong>
+<p>{{ document.description }}</p>
+<h3>Файлы документа:</h3>
+{% if document.files.all %}
+<ul>
+	{% for file_item in document.files.all %}
+	<li>
+		<a href="{{ file_item.file.url }}" download>
+			<strong>{{ file_item.original_name }}</strong>
+		</a>
+	</li>
+	{% endfor %}
+</ul>
+{% else %}
+<p>Нет файлов</p>
+{% endif %}
+
+<p>Дата обновления: {{ document.data_update|date:"d.m.Y H:i" }}</p>
 
 {% endblock %}

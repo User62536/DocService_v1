@@ -1,8 +1,9 @@
 # DOCUMENTS MODELS
 from django.db import models
 from django.contrib.auth.models import User
-from specials.constants import DOCUMENT_NAME_MAX_LENGTH
+from specials.constants import DOCUMENT_NAME_MAX_LENGTH, FILE_NAME_MAX_LENGTH
 from users.models import Organization
+import os
 #---------------------------------------------------------------------------------
 
 class Document (models.Model):
@@ -33,6 +34,7 @@ class DocumentFile (models.Model):
 	)
 
 	file = models.FileField(upload_to='documents_storage/', verbose_name='Файл')
+	original_name = models.CharField(max_length=256, blank=True, verbose_name="Имя файла")
 
 	@property
 	def file_format(self):

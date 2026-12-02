@@ -3,21 +3,37 @@
 {% block title %}Поиск{% endblock %}
 
 {% block body %}
-<div>
-    <a href="{% url 'home' %}">Главная</a>
-    <u>Поиск</u>
-    <a href="/users/CURRENT_USER_ID">Аккаунт</a>
-</div>
+<a href="{% url 'home' %}">Главная</a>
 <h1>Поиск</h1>
-<input type="search" />
-<div>
-    <input type="button" value="<" />
-    PAGE_NUMBER
-    <input type="button" value=">" />
-</div>
-<div>
-    <ul>
-        <li><a href="/documents/DOCUMENT_ID" target="_blank" rel="noopener noreferrer">Название документа</a></li>
-    </ul>
-</div>
+<form method="get">
+    <input type="search" name="q" value="{{ query }}" />
+</form>
+
+{% if page_obj %}
+
+<ul>
+    {% for doc in page_obj %}
+    <li>
+        <a href="{% url 'documents_view' doc.id %}" target="_blank" rel="noopener noreferrer">{{ doc.name }}</a>
+    </li>
+
+    {% endfor %}
+</ul>
+
+{% if page_obj.has_previous %}
+<a href="?q={{ query }}&page=1">Первая</a>
+<a href="?q={{ query }}&page={{ page_obj.previous_page_number }}">Назад</a>
+<br>
+{% endif %}
+{% if page_obj.has_next %}
+<a href="?q={{ query }}&page={{ page_obj.next_page_number }}">Вперед</a>
+<a href="?q={{ query }}&page={{ page_obj.paginator.num_pages }}">Последняя</a>
+<br>
+{% endif %}
+
+{% elif query %}
+<p>По запросу "{{ query }}" ничего не найдено</p>
+
+{% endif %}
+
 {% endblock %}
