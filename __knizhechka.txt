@@ -24,3 +24,12 @@ https://metanit.com/python/django/
 python manage.py createsuperuser
 
 
+Админ:
+login: admin
+pswd: admin
+
+User 0
+login: user_0
+pswd: 12345
+
+
