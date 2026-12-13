@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{{ document.name }}</title>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			background-color: #ffffff;
+			color: #111827;
+		}
+
+		.top-bar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+			padding: 10px 20px;
+			background-color: #3d72eb;
+			color: #ffffff;
+		}
+
+		.top-bar-actions {
+			display: flex;
+			align-items: center;
+			margin-right: auto;
+			gap: 15px;
+		}
+
+		.top-bar-org {
+			font-size: 20px;
+			font-weight: bold;
+			white-space: nowrap;
+			margin-left: auto;
+		}
+
+		.btn-action {
+			padding: 10px 18px;
+			border: none;
+			border-radius: 10px;
+			background-color: #ffffff;
+			color: #5b7cfa;
+			font-size: 16px;
+			cursor: pointer;
+			text-decoration: none;
+			display: inline-block;
+		}
+
+			.btn-action:hover {
+				background-color: #f3f6ff;
+			}
+
+		.page-content {
+			padding: 28px 16px;
+			max-width: 820px;
+		}
+
+		.doc-header-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			margin-bottom: 20px;
+		}
+
+		.category {
+			display: inline-block;
+			margin: 0;
+			padding: 10px 18px;
+			border: none;
+			border-radius: 10px;
+			background-color: #3d72eb;
+			color: #ffffff;
+			font-size: 16px;
+			text-decoration: none;
+		}
+
+		.btn-edit {
+			padding: 10px 18px;
+			border: none;
+			border-radius: 10px;
+			background-color: #3d72eb;
+			color: #ffffff;
+			font-size: 16px;
+			text-decoration: none;
+			display: inline-block;
+		}
+
+			.btn-edit:hover {
+				background-color: #2f5fd0;
+			}
+
+		.doc-card {
+			padding: 20px;
+			border-radius: 10px;
+			background-color: #e4e4e4;
+			margin-bottom: 24px;
+		}
+
+		.doc-title {
+			margin: 0 0 12px;
+			font-size: 22px;
+			font-weight: 700;
+			color: #111827;
+		}
+
+		.doc-description {
+			margin: 0 0 16px;
+			font-size: 16px;
+			line-height: 1.5;
+			white-space: pre-line;
+			color: #111827;
+		}
+
+		.doc-dates {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 20px;
+			font-size: 14px;
+			color: #4b5563;
+		}
+
+		.section-title {
+			display: inline-block;
+			margin: 0 0 14px;
+			padding: 8px 16px;
+			border-radius: 10px;
+			background-color: #3d72eb;
+			color: #ffffff;
+			font-size: 16px;
+		}
+
+		.file-list {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.file-item {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			padding: 12px 16px;
+			border-radius: 10px;
+			background-color: #e4e4e4;
+			font-size: 16px;
+		}
+
+		.file-meta {
+			color: #4b5563;
+			font-size: 14px;
+			margin-left: 6px;
+		}
+
+		.btn-download {
+			padding: 8px 16px;
+			border: none;
+			border-radius: 10px;
+			background-color: #808080;
+			color: #ffffff;
+			font-size: 15px;
+			text-decoration: none;
+			white-space: nowrap;
+		}
+
+			.btn-download:hover {
+				background-color: #696969;
+			}
+
+		.empty-text {
+			padding: 14px 16px;
+			border-radius: 10px;
+			background-color: #e4e4e4;
+			color: #4b5563;
+			font-size: 15px;
+		}
+	</style>
+</head>
+<body>
+	<header class="top-bar">
+		<div class="top-bar-actions">
+			<a class="btn-action" href="{% url 'home' %}">Главная</a>
+		</div>
+		<div class="top-bar-org">{{ org.name }}</div>
+	</header>
+
+	<main class="page-content">
+		<div class="doc-header-row">
+			<p class="category">Просмотр документа</p>
+
+			{% if profile.role == 'manager' or profile.role == 'moderator' or profile.role == 'redactor' %}
+			{% if profile.org == org %}
+			<a class="btn-edit" href="{% url 'documentEdit' docID=document.id %}">Редактировать</a>
+			{% endif %}
+			{% endif %}
+		</div>
+
+		<section class="doc-card">
+			<h1 class="doc-title">{{ document.name }}</h1>
+
+			{% if document.description %}
+			<p class="doc-description">{{ document.description }}</p>
+			{% else %}
+			<p class="doc-description" style="color: #4b5563;">Описание отсутствует.</p>
+			{% endif %}
+
+			<div class="doc-dates">
+				<span>Создан: {{ document.creationDate|date:"d.m.Y H:i" }}</span>
+				<span>Обновлён: {{ document.updateDate|date:"d.m.Y H:i" }}</span>
+			</div>
+		</section>
+
+		<section>
+			<h2 class="section-title">Файлы</h2>
+
+			{% if files %}
+			<ul class="file-list">
+				{% for docFile in files %}
+				<li class="file-item">
+					<span>
+						{{ docFile.displayName }}
+					</span>
+					<a class="btn-download" href="{% url 'download' fileID=docFile.id %}">Скачать</a>
+				</li>
+				{% endfor %}
+			</ul>
+			{% else %}
+			<div class="empty-text">К этому документу пока не прикреплены файлы.</div>
+			{% endif %}
+		</section>
+	</main>
+</body>
+</html>

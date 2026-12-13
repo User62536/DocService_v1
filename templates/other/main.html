@@ -119,6 +119,9 @@
 		<div class="sub-nav">
 			<a href="{% url 'profileView' userID=request.user.id %}" class="btn-org">Мой профиль</a>
 			<a href="{% url 'orgView' orgID=request.user.profile.org.id %}" class="btn-org">Организация</a>
+			{% if request.user.profile.role == 'manager' or request.user.profile.role == 'moderator' %}
+			<a href="{% url 'upload' %}" class="btn-org">Создать документ</a>
+			{% endif %}
 		</div>
 	</main>
 </body>

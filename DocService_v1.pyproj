@@ -35,6 +35,11 @@
     <Compile Include="errors\__init__.py" />
     <Compile Include="models\documents\Document.py" />
     <Compile Include="models\documents\File.py" />
+    <Compile Include="models\migrations\0001_initial.py" />
+    <Compile Include="models\migrations\0002_invitetoken.py" />
+    <Compile Include="models\migrations\0003_remove_profile_org_remove_profile_user_and_more.py" />
+    <Compile Include="models\migrations\0004_initial.py" />
+    <Compile Include="models\migrations\0005_document_file.py" />
     <Compile Include="models\migrations\__init__.py" />
     <Compile Include="models\users\InviteToken.py" />
     <Compile Include="models\users\Organization.py" />
@@ -92,6 +97,13 @@
     <Content Include="db.sqlite3" />
     <Content Include="models\users\Profile.py" />
     <Content Include="static\css\style.css" />
+    <Content Include="storage\documents_storage\bleh-cat-blehh.mp4" />
+    <Content Include="storage\documents_storage\file0.txt" />
+    <Content Include="storage\documents_storage\flashbankedcat_red.mp4" />
+    <Content Include="templates\documents\edit.html" />
+    <Content Include="templates\documents\search.html" />
+    <Content Include="templates\documents\upload.html" />
+    <Content Include="templates\documents\view.html" />
     <Content Include="templates\layout.html" />
     <Content Include="templates\other\error.html" />
     <Content Include="templates\other\home.html" />
@@ -130,6 +142,7 @@
     <Folder Include="storage\" />
     <Folder Include="static\" />
     <Folder Include="static\css\" />
+    <Folder Include="storage\documents_storage\" />
     <Folder Include="templates\" />
     <Folder Include="templates\documents\" />
     <Folder Include="templates\other\" />

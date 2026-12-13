@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Поиск документов</title>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			background-color: #ffffff;
+			color: #111827;
+		}
+
+		.top-bar {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			padding: 10px 14px;
+			background-color: #3d72eb;
+		}
+
+		.search-form {
+			flex: 1;
+			max-width: 520px;
+			margin: 0;
+		}
+
+		.search-input {
+			width: 100%;
+			padding: 9px 14px;
+			border: none;
+			border-radius: 8px;
+			background-color: #ffffff;
+			color: #111827;
+			font-size: 16px;
+			outline: none;
+		}
+
+		.btn-action {
+			padding: 9px 16px;
+			border: none;
+			border-radius: 8px;
+			background-color: #ffffff;
+			color: #5b7cfa;
+			font-size: 16px;
+			text-decoration: none;
+			white-space: nowrap;
+		}
+
+			.btn-action:hover {
+				background-color: #f3f6ff;
+			}
+
+		.doc-list {
+			display: flex;
+			flex-direction: column;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.doc-row {
+			display: block;
+			padding: 18px 16px;
+			background-color: #e6e6e6;
+			border-bottom: 1px solid #d4d4d4;
+			color: #111827;
+			font-size: 22px;
+			text-decoration: none;
+		}
+
+		.doc-row:hover {
+			background-color: #dcdcdc;
+		}
+
+		.empty-state {
+			padding: 20px 16px;
+			color: #4b5563;
+			font-size: 16px;
+		}
+	</style>
+</head>
+<body>
+	<header class="top-bar">
+		<form method="get" class="search-form">
+			<input type="search"
+				   name="q"
+				   value="{{ query }}"
+				   placeholder="Поиск"
+				   class="search-input"
+				   aria-label="Поиск">
+		</form>
+		<a class="btn-action" href="{% url 'home' %}">Главная</a>
+	</header>
+
+	<main>
+		{% if documents %}
+		<ul class="doc-list">
+			{% for doc in documents %}
+			<li>
+				<a class="doc-row" href="{% url 'documentView' docID=doc.id %}">{{ doc.name }}</a>
+			</li>
+			{% endfor %}
+		</ul>
+		{% else %}
+		<div class="empty-state">Документы не найдены.</div>
+		{% endif %}
+	</main>
+</body>
+</html>

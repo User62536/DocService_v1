@@ -12,14 +12,14 @@ class File (models.Model):
 
 	file = models.FileField(upload_to="documents_storage/", verbose_name="Файл")
 
-	originalName = originalName = models.CharField(
+	originalName = models.CharField(
 		max_length=FILE_NAME_MAX_LENGTH, blank=True, verbose_name="Имя",
 	)
 
 	@property
 	def displayName (self):
 		if self.originalName:
-			return originalName
+			return self.originalName
 		return 'file.unknown'
 
 	def __str__ (self):

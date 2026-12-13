@@ -19,11 +19,12 @@ urlpatterns = [
 	path('org/<int:orgID>', views.orgView, name='orgView'),
 	path('org/<int:orgID>/invites', views.orgInvites, name='orgInvites'),
 
-	#path('search/', views.search, name='search'),
+	path('search/', views.search, name='search'),
 	
-	#path('upload/', views.upload, name='upload'),
-	#path('document/<int:id>', views.document, name='document'),
-	#path('document/<int:id>/edit', views.documentEdit, name='documentEdit'),
+	path('upload/', views.upload, name='upload'),
+	path('document/<int:docID>', views.docView, name='documentView'),
+	path('document/<int:docID>/edit', views.docEdit, name='documentEdit'),
+	path('download/<int:fileID>', views.download, name='download'),
 
 ]
 
