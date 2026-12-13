@@ -1,11 +1,13 @@
 from django.db import models
-from django.contrib.auth.models import User
+#from django.contrib.auth.models import User
+from django.conf import settings
+from .Organization import Organization
 from config.const import ROLES, USER_NAME_MAX_LENGTH
 
 class Profile (models.Model):
 
 	user = models.OneToOneField(
-		User,
+		settings.AUTH_USER_MODEL,
 		on_delete=models.CASCADE,
 		primary_key = True,
 		related_name = 'profile',
@@ -24,5 +26,5 @@ class Profile (models.Model):
 		return f"{self.lastName} {self.firstName} ({self.org.name})"
 
 	def getFullName (self):
-		parts = [self.lastName, self.fistName, self.lastName]
+		parts = [self.lastName, self.firstName, self.middleName]
 		return ' '.join(part.strip() for part in parts if part and part.strip())

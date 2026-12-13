@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ org.name }}</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #ffffff;
+            color: #111827;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 10px 20px;
+            background-color: #3d72eb;
+            color: #ffffff;
+        }
+
+        .top-bar-org {
+            font-size: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 8px 14px;
+            border: 2px solid #c7c7c7;
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: #111827;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            margin-right: auto;
+            gap: 15px;
+        }
+
+        .btn-form {
+            margin: 0;
+        }
+
+        .btn-action {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: #5b7cfa;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+            .btn-action:hover {
+                background-color: #f3f6ff;
+            }
+
+        .page-content {
+            padding: 28px 16px;
+        }
+
+        .sub-nav {
+            margin-bottom: 24px;
+        }
+
+        .category {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background-color: #3d72eb;
+            color: #ffffff;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 0;
+            margin: 12px 0 0;
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background-color: #e4e4e4;
+            color: #000000;
+            font-size: 20px;
+            text-align: left;
+            text-decoration: none;
+            gap: 5px;
+        }
+
+            li .action {
+                padding: 6px 20px;
+                border: none;
+                border-radius: 10px;
+                background-color: #808080;
+                color: #ffffff;
+                font-size: 16px;
+                cursor: pointer;
+                text-decoration: none;
+                margin-left: auto;
+            }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-actions">
+            <a class="btn-action" href="{% url 'home' %}">Главная</a>
+            <a class="btn-action" href="{% url 'orgView' orgID=org.id %}">Участники</a>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add" />
+                <input class="btn-action" type="submit" value="Добавить приглашение">
+            </form>
+        </div>
+        <div class="top-bar-org">{{ org.name }}</div>
+    </header>
+    <main class="page-content">
+        <div class="sub-nav">
+            <p class="category">Активные</p>
+            <ul>
+                {% for invite in active %}
+                <li style="display: flex">
+                    {{ invite.code }}
+                    <form method="post" style="margin-left: auto">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete" />
+                        <input type="hidden" name="invite" value="{{ invite.code }}" />
+                        <input class="action" type="submit" value="Удалить">
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+            <p class="category">Использованные</p>
+            <ul>
+                {% for invite in activated %}
+                <li>
+                    {{ invite.code }}
+                    <a href="{% url 'profileView' userID=invite.user.id %}" class="action">Использовал</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </main>
+</body>
+</html>

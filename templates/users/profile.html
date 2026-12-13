@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block body %}
+
+<h1>{{ profile.firstName }} {{ profile.middleName|default:'' }} {{ profile.lastName }}</h1>
+<p>
+    Статус: {{ profile.get_role_display }}
+</p>
+<a class="link-btn" href="{% url 'orgView' orgID=profile.org.id %}">{{ profile.org.name }}</a>
+<a class="link-btn" href="{% url 'home' %}">Вернуться на главную</a>
+
+{% endblock %}

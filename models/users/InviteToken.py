@@ -1,5 +1,6 @@
 from django.db import models
-from django.contrib.auth.models import User
+#from django.contrib.auth.models import User
+from django.conf import settings
 from config.const import USER_NAME_MAX_LENGTH
 from .Organization import Organization
 from uuid import uuid4
@@ -34,14 +35,14 @@ class InviteToken (models.Model):
 		verbose_name="Дата использования"
 	)
 
-	cretorNameLog = models.CharField(
+	creatorNameLog = models.CharField(
 		max_length=(USER_NAME_MAX_LENGTH*3+2),
 		blank=True,
 		verbose_name="Имя создателя"
 	)
 
 	creator = models.ForeignKey(
-		User, 
+		settings.AUTH_USER_MODEL, 
 		on_delete=models.SET_NULL,
 		blank=True,
 		null=True,
@@ -50,7 +51,7 @@ class InviteToken (models.Model):
 	)
 
 	user = models.OneToOneField(
-		User,
+		settings.AUTH_USER_MODEL,
 		on_delete=models.SET_NULL,
 		blank=True,
 		null=True,

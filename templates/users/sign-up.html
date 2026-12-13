@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block body %}
+
+<div class="centered">
+    <h1>Регистрация</h1>
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+
+        <input class="text-box" type="text" name="username" value="{{ username|default:'' }}" placeholder="Логин" required>
+        <input class="text-box" type="password" name="password" placeholder="Пароль" required>
+        <input class="text-box" type="password" name="passwordRepeat" placeholder="Пароль (повторно)" required>
+        <input class="text-box" type="text" name="firstName" value="{{ firstName|default:'' }}" placeholder="Имя" required>
+        <input class="text-box" type="text" name="lastName" value="{{ lastName|default:'' }}" placeholder="Фамилия" required>
+        <input class="text-box" type="text" name="middleName" value="{{ middleName|default:'' }}" placeholder="Отчество (если есть)">
+        <button class="btn-blue" type="submit">Зарегистрироваться</button>
+
+        {% if error %}
+        <p class="error-text">Ошибка: {{ error }}</p>
+        {% endif %}
+
+    </form>
+</div>
+
+{% endblock %}

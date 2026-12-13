@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block body %}
+
+<div class="centered">
+    <h1>Авторизация</h1>
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% if error %}
+        <p class="error-text">{{ error }}</p>
+        {% endif %}
+
+        <input class="text-box" type="text" name="username" value="{{ username|default:'' }}" placeholder="Логин" required>
+        <input class="text-box" type="password" name="password" placeholder="Пароль" required>
+        <button class="btn-blue" type="submit">Войти</button>
+
+    </form>
+</div>
+
+{% endblock %}

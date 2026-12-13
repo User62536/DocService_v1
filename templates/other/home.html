@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block body %}
+
+<div class="centered">
+    <h1>Похоже, что вы не авторизованы</h1><br>
+    <p>
+        <a class="link-btn" href="{% url 'sign-in' %}">Войти</a><br>
+        или<br>
+        <a class="link-btn" href="{% url 'sign-up' code='enter-code' %}">Регистрация по коду</a>
+    </p>
+</div>
+
+{% endblock %}
