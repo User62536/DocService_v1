@@ -33,6 +33,7 @@ def docView (request, docID=None):
 		},
 	)
 
+@login_required
 def download (request, fileID):
 	if not request.user.profile:
 		return renderError(request, "Unknown", message="Нет доступа")
